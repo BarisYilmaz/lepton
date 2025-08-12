@@ -36,6 +36,18 @@ const decoded = userSchema.decode(encoded);
 console.log("Decoded:", decoded);
 ```
 
+```ts
+const homepage = lepton.url(); // strict: protocol required, dotted host
+homepage.parse("https://example.com"); // ok
+homepage.parse("example.com"); // throws
+
+const laxUrl = lepton.url({
+	requireProtocol: false,
+	allowHostWithoutDot: true,
+	allowRelative: true,
+});
+```
+
 ## Available Types
 
 ### Primitives

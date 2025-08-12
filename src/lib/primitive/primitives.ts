@@ -7,3 +7,4 @@ export * from "./boolean.ts";
 export * from "./bits.ts";
 export * from "./object.ts";
 export * from "./enum.ts";
+export * from "./url.ts";
