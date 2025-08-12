@@ -36,6 +36,33 @@ const decoded = userSchema.decode(encoded);
 console.log("Decoded:", decoded);
 ```
 
+```ts
+const homepage = lepton.url(); // strict: protocol required, dotted host
+homepage.parse("https://example.com"); // ok
+homepage.parse("example.com"); // throws
+
+const laxUrl = lepton.url({
+	requireProtocol: false,
+	allowHostWithoutDot: true,
+	allowRelative: true,
+});
+```
+
+```
+const contact = lepton.email(); // sensible defaults
+contact.parse("user@example.com"); // ok
+contact.parse("user@localhost"); // throws (no TLD by default)
+
+const lax = lepton.email({
+  allowHostWithoutDot: true,
+  allowQuotedLocal: true,
+  allowIpDomain: true,
+});
+lax.parse('"Jane Doe"@example.com'); // ok
+lax.parse("user@localhost"); // ok
+lax.parse("user@[127.0.0.1]"); // ok
+```
+
 ## Available Types
 
 ### Primitives
