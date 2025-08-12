@@ -48,6 +48,21 @@ const laxUrl = lepton.url({
 });
 ```
 
+```
+const contact = lepton.email(); // sensible defaults
+contact.parse("user@example.com"); // ok
+contact.parse("user@localhost"); // throws (no TLD by default)
+
+const lax = lepton.email({
+  allowHostWithoutDot: true,
+  allowQuotedLocal: true,
+  allowIpDomain: true,
+});
+lax.parse('"Jane Doe"@example.com'); // ok
+lax.parse("user@localhost"); // ok
+lax.parse("user@[127.0.0.1]"); // ok
+```
+
 ## Available Types
 
 ### Primitives
