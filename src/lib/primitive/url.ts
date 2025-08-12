@@ -64,6 +64,7 @@ export class LeptonUrl extends LeptonString {
         return s;
     }
 }
+
 /**
  * Creates a schema for UTF-8 url strings
  * @returns A schema for UTF-8 url strings
